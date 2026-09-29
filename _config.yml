@@ -1,0 +1,48 @@
+# Project metadata
+title: "Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning"
+description: >-
+  EAPO uses policy entropy to redistribute response-level advantages across tokens
+  for exploration in LLM reasoning under RLVR. It reinforces uncertain decisions
+  in successful responses, corrects confident errors in failed responses, and
+  softens penalties at uncertain positions to preserve paths to recovery.
+keywords: "EAPO, Entropic Advantage Policy Optimization, reinforcement learning, RLVR, LLM reasoning, exploration, entropy, credit assignment"
+url: "https://eapo-explore.github.io"
+baseurl: ""
+lang: "en"
+
+# Use the EAPO property's GA4 measurement ID, e.g. G-XXXXXXXXXX.
+# Empty disables tracking. Analytics is included only in production builds.
+google_analytics_id: "G-W4N0TG9FPR"
+google_site_verification: ""
+
+# Search results and link previews
+seo:
+  site_name: "Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning"
+  type: "website"
+  locale: "en_US"
+  robots: "index, follow"
+  image: "/assets/figures/concept.png"
+  image_alt: "EAPO reinforces uncertain decisions in successful responses and corrects confident decisions in failed responses."
+  twitter_card: "summary_large_image"
+  twitter_site: ""
+
+# Project resources
+links:
+  paper: "https://arxiv.org/pdf/2609.33781"
+  arxiv: "https://arxiv.org/abs/2609.33781"
+  code: "https://github.com/wgcyeo/EAPO"
+
+# Jekyll
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - design-drafts
+  - _shots
+  - .bundle
+  - .DS_Store

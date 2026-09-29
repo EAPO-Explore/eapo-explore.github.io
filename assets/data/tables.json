@@ -1,0 +1,1511 @@
+{
+ "main_results": {
+  "caption": "Avg@32 / Pass@32 (%) on six math benchmarks",
+  "benchmarks": [
+   "AIME24",
+   "AIME25",
+   "AIME26",
+   "HMMT26",
+   "AMC23",
+   "MATH500-H"
+  ],
+  "columns": "for each benchmark: [avg@32, pass@32]",
+  "groups": [
+   {
+    "backbone": "Qwen3-4B-Base",
+    "rows": [
+     {
+      "method": "Initial",
+      "values": [
+       10.7,
+       43.3,
+       5.6,
+       30.0,
+       6.8,
+       23.3,
+       3.9,
+       24.2,
+       42.3,
+       90.0,
+       43.0,
+       82.8
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "GRPO",
+      "values": [
+       12.5,
+       33.3,
+       10.4,
+       36.7,
+       7.5,
+       33.3,
+       5.9,
+       24.2,
+       54.5,
+       90.0,
+       56.1,
+       85.1
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "EntropyAdv",
+      "values": [
+       13.1,
+       46.7,
+       12.5,
+       36.7,
+       10.0,
+       33.3,
+       6.3,
+       27.3,
+       53.8,
+       90.0,
+       56.7,
+       86.6
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "HAPO",
+      "values": [
+       12.2,
+       36.7,
+       11.0,
+       40.0,
+       8.9,
+       30.0,
+       6.5,
+       24.2,
+       52.0,
+       87.5,
+       53.2,
+       85.1
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "80/20",
+      "values": [
+       11.9,
+       33.3,
+       12.7,
+       40.0,
+       8.6,
+       30.0,
+       6.6,
+       24.2,
+       54.1,
+       95.0,
+       52.8,
+       84.3
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "RLRT",
+      "values": [
+       15.3,
+       50.0,
+       12.7,
+       33.3,
+       14.2,
+       40.0,
+       8.9,
+       36.4,
+       54.9,
+       95.0,
+       57.4,
+       86.6
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "EAPO",
+      "values": [
+       20.2,
+       53.3,
+       17.1,
+       46.7,
+       15.7,
+       50.0,
+       13.4,
+       33.3,
+       56.3,
+       92.5,
+       63.3,
+       91.8
+      ],
+      "best": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       false,
+       true,
+       false,
+       true,
+       true
+      ]
+     }
+    ]
+   },
+   {
+    "backbone": "Qwen3-8B-Base",
+    "rows": [
+     {
+      "method": "Initial",
+      "values": [
+       12.8,
+       46.7,
+       13.4,
+       43.3,
+       9.0,
+       33.3,
+       5.8,
+       27.3,
+       54.0,
+       92.5,
+       47.7,
+       85.1
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "GRPO",
+      "values": [
+       15.4,
+       40.0,
+       13.4,
+       40.0,
+       10.5,
+       33.3,
+       5.5,
+       24.2,
+       57.3,
+       87.5,
+       58.6,
+       88.1
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "EntropyAdv",
+      "values": [
+       15.9,
+       33.3,
+       15.2,
+       43.3,
+       9.9,
+       40.0,
+       6.0,
+       27.3,
+       57.8,
+       87.5,
+       59.2,
+       85.8
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "HAPO",
+      "values": [
+       15.6,
+       40.0,
+       12.9,
+       26.7,
+       8.4,
+       36.7,
+       5.1,
+       27.3,
+       61.5,
+       87.5,
+       57.4,
+       87.3
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "80/20",
+      "values": [
+       17.2,
+       46.7,
+       15.1,
+       33.3,
+       13.9,
+       40.0,
+       8.5,
+       27.3,
+       60.6,
+       92.5,
+       63.1,
+       87.3
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "RLRT",
+      "values": [
+       21.7,
+       56.7,
+       20.1,
+       46.7,
+       17.3,
+       56.7,
+       10.6,
+       30.3,
+       64.2,
+       95.0,
+       64.6,
+       91.0
+      ],
+      "best": [
+       false,
+       false,
+       true,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "EAPO",
+      "values": [
+       24.1,
+       63.3,
+       19.3,
+       46.7,
+       17.9,
+       60.0,
+       11.2,
+       30.3,
+       65.7,
+       97.5,
+       65.9,
+       95.5
+      ],
+      "best": [
+       true,
+       true,
+       false,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   },
+   {
+    "backbone": "Qwen3-4B",
+    "rows": [
+     {
+      "method": "Initial",
+      "values": [
+       67.9,
+       83.3,
+       61.7,
+       86.7,
+       60.6,
+       86.7,
+       40.1,
+       66.7,
+       95.2,
+       100.0,
+       90.0,
+       95.5
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "GRPO",
+      "values": [
+       70.6,
+       83.3,
+       62.8,
+       86.7,
+       63.2,
+       83.3,
+       40.9,
+       69.7,
+       94.9,
+       100.0,
+       89.8,
+       96.3
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "EntropyAdv",
+      "values": [
+       73.0,
+       86.7,
+       62.2,
+       86.7,
+       64.0,
+       86.7,
+       42.2,
+       69.7,
+       95.9,
+       100.0,
+       90.6,
+       96.3
+      ],
+      "best": [
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "method": "HAPO",
+      "values": [
+       72.0,
+       86.7,
+       64.1,
+       83.3,
+       62.0,
+       83.3,
+       41.6,
+       66.7,
+       94.9,
+       100.0,
+       89.9,
+       96.3
+      ],
+      "best": [
+       false,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "80/20",
+      "values": [
+       71.4,
+       86.7,
+       63.2,
+       83.3,
+       61.0,
+       86.7,
+       40.8,
+       66.7,
+       94.3,
+       100.0,
+       90.5,
+       96.3
+      ],
+      "best": [
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "RLRT",
+      "values": [
+       72.5,
+       86.7,
+       63.2,
+       86.7,
+       62.7,
+       83.3,
+       42.8,
+       69.7,
+       95.9,
+       100.0,
+       90.6,
+       96.3
+      ],
+      "best": [
+       false,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "method": "EAPO",
+      "values": [
+       73.5,
+       86.7,
+       65.0,
+       90.0,
+       64.8,
+       86.7,
+       43.2,
+       72.7,
+       97.7,
+       100.0,
+       90.2,
+       97.0
+      ],
+      "best": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       false,
+       true
+      ]
+     }
+    ]
+   },
+   {
+    "backbone": "Olmo-3-7B-Think-DPO",
+    "rows": [
+     {
+      "method": "Initial",
+      "values": [
+       74.1,
+       90.0,
+       60.1,
+       80.0,
+       66.3,
+       90.0,
+       42.7,
+       72.7,
+       95.5,
+       100.0,
+       90.1,
+       96.3
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "method": "GRPO",
+      "values": [
+       75.9,
+       93.3,
+       62.2,
+       83.3,
+       68.4,
+       90.0,
+       46.0,
+       69.7,
+       95.8,
+       100.0,
+       91.4,
+       96.3
+      ],
+      "best": [
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       true,
+       false,
+       false,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "method": "EntropyAdv",
+      "values": [
+       74.1,
+       93.3,
+       64.3,
+       83.3,
+       69.4,
+       90.0,
+       45.7,
+       72.7,
+       94.6,
+       100.0,
+       90.4,
+       96.3
+      ],
+      "best": [
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "method": "HAPO",
+      "values": [
+       74.2,
+       93.3,
+       63.3,
+       86.7,
+       66.4,
+       90.0,
+       43.8,
+       69.7,
+       95.7,
+       100.0,
+       90.6,
+       96.3
+      ],
+      "best": [
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "method": "80/20",
+      "values": [
+       75.6,
+       93.3,
+       65.1,
+       83.3,
+       69.4,
+       90.0,
+       44.9,
+       75.8,
+       96.0,
+       100.0,
+       91.3,
+       96.3
+      ],
+      "best": [
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "method": "RLRT",
+      "values": [
+       77.3,
+       93.3,
+       63.4,
+       83.3,
+       68.1,
+       86.7,
+       44.6,
+       69.7,
+       95.2,
+       100.0,
+       91.3,
+       96.3
+      ],
+      "best": [
+       true,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "method": "EAPO",
+      "values": [
+       76.7,
+       93.3,
+       65.3,
+       90.0,
+       70.3,
+       90.0,
+       45.5,
+       78.8,
+       96.2,
+       100.0,
+       91.8,
+       96.3
+      ],
+      "best": [
+       false,
+       true,
+       true,
+       true,
+       true,
+       true,
+       false,
+       true,
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ood_results": {
+  "caption": "OOD generalization on Reasoning Gym (avg@16)",
+  "tasks": [
+   "Graph",
+   "Cube",
+   "Sudoku",
+   "Family",
+   "K&K",
+   "Anag.",
+   "Zebra",
+   "Palin.",
+   "Avg."
+  ],
+  "groups": [
+   {
+    "backbone": "Qwen3-4B-Base",
+    "rows": [
+     {
+      "method": "Initial",
+      "values": [
+       6.75,
+       24.63,
+       40.0,
+       17.0,
+       29.13,
+       37.5,
+       29.5,
+       9.0,
+       24.19
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "GRPO",
+      "values": [
+       7.5,
+       28.13,
+       41.88,
+       25.38,
+       38.63,
+       43.5,
+       41.88,
+       11.38,
+       29.78
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "EntropyAdv",
+      "values": [
+       8.38,
+       27.0,
+       37.0,
+       27.0,
+       41.0,
+       45.38,
+       41.88,
+       14.5,
+       30.27
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "HAPO",
+      "values": [
+       10.13,
+       27.13,
+       40.38,
+       30.13,
+       43.63,
+       47.88,
+       47.5,
+       14.13,
+       32.61
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "80/20",
+      "values": [
+       11.38,
+       26.75,
+       39.25,
+       31.5,
+       49.63,
+       46.38,
+       47.38,
+       15.13,
+       33.43
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "RLRT",
+      "values": [
+       7.38,
+       26.75,
+       38.5,
+       26.5,
+       43.38,
+       42.88,
+       44.13,
+       13.63,
+       30.39
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "EAPO",
+      "values": [
+       12.88,
+       28.25,
+       42.13,
+       30.88,
+       52.88,
+       46.0,
+       48.38,
+       17.75,
+       34.89
+      ],
+      "best": [
+       true,
+       true,
+       true,
+       false,
+       true,
+       false,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   },
+   {
+    "backbone": "Qwen3-8B-Base",
+    "rows": [
+     {
+      "method": "Initial",
+      "values": [
+       12.25,
+       22.88,
+       39.38,
+       38.38,
+       33.88,
+       38.63,
+       44.88,
+       9.0,
+       29.91
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "GRPO",
+      "values": [
+       18.5,
+       25.63,
+       40.25,
+       42.5,
+       56.88,
+       54.0,
+       49.5,
+       19.13,
+       38.3
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "EntropyAdv",
+      "values": [
+       16.75,
+       22.25,
+       47.88,
+       44.25,
+       49.38,
+       55.63,
+       54.25,
+       18.13,
+       38.56
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "HAPO",
+      "values": [
+       20.13,
+       24.63,
+       40.88,
+       45.63,
+       59.13,
+       56.5,
+       54.25,
+       18.88,
+       40.0
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "80/20",
+      "values": [
+       17.75,
+       23.13,
+       37.38,
+       44.75,
+       60.13,
+       52.63,
+       51.0,
+       18.88,
+       38.21
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "RLRT",
+      "values": [
+       19.0,
+       22.38,
+       46.25,
+       40.75,
+       48.5,
+       43.88,
+       51.75,
+       18.75,
+       36.41
+      ],
+      "best": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "method": "EAPO",
+      "values": [
+       20.5,
+       26.25,
+       52.25,
+       46.25,
+       60.5,
+       62.63,
+       54.5,
+       21.25,
+       43.02
+      ],
+      "best": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "regen_entropy": {
+  "caption": "Continuation resampling by original response outcome and window entropy (64 continuations from the prefix before a 32-token window). Overlap = % overlap within first 32 generated tokens; Reward = final-answer accuracy.",
+  "rows": [
+   {
+    "model": "Qwen3-4B-Base",
+    "source": "Correct",
+    "overlap_low": 29.1,
+    "overlap_high": 4.1,
+    "reward_low": 0.578,
+    "reward_high": 0.39,
+    "delta_pp": -18.8
+   },
+   {
+    "model": "Qwen3-4B-Base",
+    "source": "Incorrect",
+    "overlap_low": 27.8,
+    "overlap_high": 7.3,
+    "reward_low": 0.07,
+    "reward_high": 0.163,
+    "delta_pp": 9.3
+   },
+   {
+    "model": "Qwen3-8B-Base",
+    "source": "Correct",
+    "overlap_low": 29.6,
+    "overlap_high": 4.3,
+    "reward_low": 0.625,
+    "reward_high": 0.418,
+    "delta_pp": -20.7
+   },
+   {
+    "model": "Qwen3-8B-Base",
+    "source": "Incorrect",
+    "overlap_low": 30.2,
+    "overlap_high": 6.9,
+    "reward_low": 0.032,
+    "reward_high": 0.159,
+    "delta_pp": 12.7
+   }
+  ]
+ },
+ "answer_diversity": {
+  "caption": "Normalized answer entropy (higher better) and collision rate (lower better) on low-accuracy problems (Qwen3-4B-Base, avg@32<=25% under initial model)",
+  "rows": [
+   {
+    "method": "GRPO",
+    "h_norm": 0.657,
+    "collision": 0.166
+   },
+   {
+    "method": "EntropyAdv",
+    "h_norm": 0.659,
+    "collision": 0.159
+   },
+   {
+    "method": "HAPO",
+    "h_norm": 0.647,
+    "collision": 0.173
+   },
+   {
+    "method": "80/20",
+    "h_norm": 0.672,
+    "collision": 0.161
+   },
+   {
+    "method": "RLRT",
+    "h_norm": 0.659,
+    "collision": 0.168
+   },
+   {
+    "method": "EAPO",
+    "h_norm": 0.751,
+    "collision": 0.101
+   }
+  ]
+ },
+ "sign_entropy_coupling": {
+  "caption": "Ablation on sign-entropy coupling, Qwen3-4B-Base, macro avg@32 / pass@32 (%) across six benchmarks. Rows: b+ (reinforcement preference), columns: b- (penalization preference). (+1,-1) = EAPO; (0,0) = uniform (GRPO-like).",
+  "b_plus": [
+   "High (+1)",
+   "Uniform (0)",
+   "Low (-1)"
+  ],
+  "b_minus": [
+   "Low (-1)",
+   "Uniform (0)",
+   "High (+1)"
+  ],
+  "avg": [
+   [
+    31.0,
+    26.73,
+    25.36
+   ],
+   [
+    26.08,
+    24.48,
+    22.89
+   ],
+   [
+    23.99,
+    23.07,
+    22.56
+   ]
+  ],
+  "pass": [
+   [
+    61.27,
+    53.83,
+    52.09
+   ],
+   [
+    51.26,
+    50.43,
+    50.03
+   ],
+   [
+    49.84,
+    48.62,
+    47.83
+   ]
+  ]
+ },
+ "sign_entropy_coupling_8b": {
+  "caption": "Sign-entropy coupling on Qwen3-8B-Base, macro avg@32 / pass@32 (%) across six benchmarks. Rows: b+ (reinforcement preference), columns: b- (penalization preference).",
+  "source": "EAPO-LaTeX-ICLR2027/tables/sign_entropy_coupling_8b.tex",
+  "b_plus": [
+   "High (+1)",
+   "Uniform (0)",
+   "Low (-1)"
+  ],
+  "b_minus": [
+   "Low (-1)",
+   "Uniform (0)",
+   "High (+1)"
+  ],
+  "avg": [
+   [
+    34.02,
+    32.14,
+    29.77
+   ],
+   [
+    30.55,
+    26.78,
+    27.48
+   ],
+   [
+    27.8,
+    25.26,
+    24.63
+   ]
+  ],
+  "pass": [
+   [
+    65.55,
+    63.62,
+    52.4
+   ],
+   [
+    59.52,
+    52.18,
+    52.56
+   ],
+   [
+    54.68,
+    50.27,
+    49.82
+   ]
+  ]
+ },
+ "kappa_sensitivity": {
+  "caption": "Sensitivity to kappa, avg@32 / pass@32 (%); default kappa=log 4 (token weights within a response differ by at most 4x)",
+  "rows": [
+   {
+    "kappa": "0",
+    "aime25": [
+     10.42,
+     36.67
+    ],
+    "aime26": [
+     7.5,
+     33.33
+    ]
+   },
+   {
+    "kappa": "log 2",
+    "aime25": [
+     10.73,
+     33.33
+    ],
+    "aime26": [
+     10.63,
+     26.67
+    ]
+   },
+   {
+    "kappa": "log 4",
+    "aime25": [
+     17.08,
+     46.67
+    ],
+    "aime26": [
+     15.73,
+     50.0
+    ]
+   },
+   {
+    "kappa": "log 8",
+    "aime25": [
+     18.23,
+     46.67
+    ],
+    "aime26": [
+     15.83,
+     40.0
+    ]
+   },
+   {
+    "kappa": "log 16",
+    "aime25": [
+     15.73,
+     43.33
+    ],
+    "aime26": [
+     16.15,
+     46.67
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{% assign meta_title = page.title | default: site.title %}
+{% assign meta_description = page.description | default: site.description | strip_html | normalize_whitespace %}
+{% assign meta_image = site.seo.image | absolute_url %}
+{% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
+<title>{{ meta_title | escape }}</title>
+<meta name="description" content="{{ meta_description | escape }}">
+<meta name="keywords" content="{{ site.keywords | escape }}">
+<meta name="author" content="{{ site.author | escape }}">
+<meta name="robots" content="{{ site.seo.robots | escape }}">
+<link rel="canonical" href="{{ canonical_url | escape }}">
+{% assign verification = site.google_site_verification | default: '' | strip %}
+{% if verification != '' %}
+<meta name="google-site-verification" content="{{ verification | escape }}">
+{% endif %}
+<meta property="og:type" content="{{ site.seo.type | escape }}">
+<meta property="og:site_name" content="{{ site.seo.site_name | escape }}">
+<meta property="og:locale" content="{{ site.seo.locale | escape }}">
+<meta property="og:title" content="{{ meta_title | escape }}">
+<meta property="og:description" content="{{ meta_description | escape }}">
+<meta property="og:url" content="{{ canonical_url | escape }}">
+<meta property="og:image" content="{{ meta_image | escape }}">
+<meta property="og:image:alt" content="{{ site.seo.image_alt | escape }}">
+<meta name="twitter:card" content="{{ site.seo.twitter_card | escape }}">
+<meta name="twitter:title" content="{{ meta_title | escape }}">
+<meta name="twitter:description" content="{{ meta_description | escape }}">
+<meta name="twitter:image" content="{{ meta_image | escape }}">
+<meta name="twitter:image:alt" content="{{ site.seo.image_alt | escape }}">
+{% assign twitter_site = site.seo.twitter_site | default: '' | strip %}
+{% if twitter_site != '' %}
+<meta name="twitter:site" content="{{ twitter_site | escape }}">
+{% endif %}
+
+{% assign analytics_id = site.google_analytics_id | default: '' | strip %}
+{% if jekyll.environment == 'production' and analytics_id != '' %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ analytics_id | url_encode }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', {{ analytics_id | jsonify }});
+</script>
+{% endif %}

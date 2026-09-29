@@ -1,0 +1,365 @@
+---
+layout: null
+permalink: /
+---
+<!doctype html>
+<html lang="{{ site.lang | escape }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{% include metadata.html %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="window.__renderMath && window.__renderMath()"></script>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</head>
+<body id="top">
+
+<!-- Slim top bar (shown below 1280px once the hero scrolls away) -->
+<div class="topbar" id="topbar">
+  <div class="tb-row">
+    <a class="tb-brand" href="#top">EAPO</a>
+    <span class="tb-sec" id="tb-sec">Background</span>
+    <button class="tb-btn" id="tb-btn" type="button" aria-expanded="false" aria-controls="tb-menu">Contents</button>
+  </div>
+  <nav class="tb-menu" id="tb-menu" aria-label="Contents" hidden><ol></ol></nav>
+  <div class="tb-prog" aria-hidden="true"></div>
+</div>
+
+<header class="hero">
+  <div class="frame">
+    <h1 class="title">
+      <span class="l1"><span class="ss">Surprising Success,</span> <span class="rf">Repeated Failure<span class="colon">:</span></span></span>
+      <span class="subtitle">Entropy-Guided Credit Assignment for Exploration in LLM Reasoning</span>
+    </h1>
+    <div class="byline">
+      <ul class="authors" aria-label="Authors">
+        <li><a href="https://wgcyeo.github.io/" target="_blank" rel="noopener noreferrer">Woongyeong Yeo</a><sup>1</sup></li>
+        <li><a href="https://nardien.github.io/" target="_blank" rel="noopener noreferrer">Minki Kang</a><sup>1</sup></li>
+        <li><a href="https://tally0818.github.io/" target="_blank" rel="noopener noreferrer">Chanuk Lee</a><sup>1</sup></li>
+        <li><a href="https://scholar.google.com/citations?user=GmMly20AAAAJ" target="_blank" rel="noopener noreferrer">Sangwoo Park</a><sup>1</sup></li>
+        <li><a href="https://jinheonbaek.github.io/" target="_blank" rel="noopener noreferrer">Jinheon Baek</a><sup>1,†</sup></li>
+        <li><a href="http://www.sungjuhwang.com/" target="_blank" rel="noopener noreferrer">Sung Ju Hwang</a><sup>1,2,†</sup></li>
+      </ul>
+      <p class="affiliations"><span><sup>1</sup>KAIST</span><span><sup>2</sup>DeepAuto.ai</span></p>
+      <p class="bl-note"><sup>†</sup>: Corresponding authors</p>
+      <!-- Brand icons: arXiv from Academicons (James Walsh); GitHub from Primer Octicons. See ICONS-NOTICE.txt. -->
+      <nav class="project-links" aria-label="Project resources">
+        <a href="{{ site.links.paper | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3H6a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V9zM13.5 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+        <a href="{{ site.links.arxiv | escape }}"><svg class="brand-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><g transform="matrix(1.5499998,0,0,-1.5499998,-123.19936,553.59966)"><path d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 v 0.0137 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/></g></svg><span>arXiv</span></a>
+        <a href="{{ site.links.code | escape }}"><svg class="brand-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>Code</span></a>
+      </nav>
+    </div>
+
+    <div class="tldr" id="tldr" aria-labelledby="tldr-heading">
+      <h2 class="tldr-heading" id="tldr-heading">TL;DR</h2>
+      <p class="deck"><strong>EAPO</strong> (Entropic Advantage Policy Optimization) uses policy entropy to redistribute response-level advantages for exploration in LLM reasoning. Under positive advantages, it gives more credit to high-entropy tokens to reinforce exploration. Under negative advantages, it penalizes low-entropy tokens more strongly to correct repeated failures, while softening penalties at uncertain positions to preserve paths to recovery.</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    <figure class="frame lead-fig" id="fig-concept">
+      <div class="plate-scroll" data-scroll-x>
+        <div class="plate">
+          <img src="{{ '/assets/figures/concept.webp' | relative_url }}" width="3300" height="935"
+            alt="Two-panel concept figure. (a) For the problem of finding a constrained minimum, many rollouts apply AM-GM directly, make an invalid substitution and fail repeatedly. A rarely taken Lagrange-multiplier path succeeds (surprising success). Splitting a term first is an unattempted alternative. (b) A two-by-two grid of successful and failed responses against high- and low-entropy tokens: EAPO reinforces exploration at high-entropy tokens of successful responses, gives smaller reinforcement at low-entropy tokens, retains alternatives at high-entropy tokens of failed responses, and corrects repeated failure at low-entropy tokens of failed responses.">
+        </div>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Scroll sideways for panel (b) &rarr;</p>
+      <figcaption><span class="fno">Figure 1.</span><b>(a)</b> Success under uncertainty is rare and less repeatable, while confident failures recur across rollouts. <b>(b)</b> EAPO reweights token-level advantages using policy entropy to reinforce surprising success at high-entropy positions and correct repeated failure at low-entropy positions, while softening penalties at uncertain positions to preserve alternative paths to recovery.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc-col">
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-h">Contents</p>
+      <ol id="toc-list"></ol>
+    </nav>
+  </aside>
+
+  <main class="body" id="main">
+
+    <!-- ============================ Background ============================ -->
+    <section id="question" data-toc="Background">
+      <h2>Rethinking entropy for token-level credit</h2>
+      <p>Fine-grained token-level credit can give more targeted feedback for RLVR, but often requires auxiliary models, additional sampling, or privileged information <span class="cite">[<a href="#ref-1" aria-label="Reference 1">1</a>, <a href="#ref-2" aria-label="Reference 2">2</a>, <a href="#ref-3" aria-label="Reference 3">3</a>]</span>.</p>
+      <p>These requirements motivate the use of <em>policy entropy</em>, a measure of next-token uncertainty directly available from the rollout policy, as a signal for token-level feedback allocation.<span class="sn"><button class="sn-ref" type="button" aria-expanded="false" aria-controls="sn-1">1</button><span class="sidenote" id="sn-1" role="note"><span class="sn-n">1</span>Entropy of the next-token distribution, \(H_{i,t}=-\sum_{v}\pi_\theta(v\mid x,y_{i,&lt;t})\log\pi_\theta(v\mid x,y_{i,&lt;t})\). Unlike the surprisal of the sampled token, it describes uncertainty over all continuations.</span></span> High entropy reflects competing continuations and potential branching points for exploration, whereas low entropy indicates concentrated preferences.</p>
+      <p>EntropyAdv and HAPO reshape token-level advantages <span class="cite">[<a href="#ref-4" aria-label="Reference 4">4</a>, <a href="#ref-5" aria-label="Reference 5">5</a>]</span>, while 80/20 selects high-entropy tokens for policy updates <span class="cite">[<a href="#ref-6" aria-label="Reference 6">6</a>]</span>. However, these methods treat uncertainty in the same way under success and failure, either adding nonnegative entropy bonuses regardless of outcome or favoring high-entropy positions under both positive and negative feedback. Such a shared preference places the strongest penalties on uncertain positions in failed responses, where competing continuations may still lead to recovery through alternative reasoning paths, potentially constraining further exploration.</p>
+      <p>This raises a central question: <em>should uncertainty guide both reinforcement and penalization in the same way?</em></p>
+
+    </section>
+
+    <!-- ============================ Observation ============================ -->
+    <section id="observation" data-toc="Motivation">
+      <h2><span class="ss">Surprising success</span>, <span class="rf">repeated failure</span></h2>
+
+
+      <h3>Entropy, repeatability, and recovery</h3>
+      <p>To examine how entropy relates to reproducible success and recovery from failure, we select 20 moderately difficult problems for each of Qwen3-4B-Base and Qwen3-8B-Base, with two correct and two incorrect responses per problem.<span class="sn"><button class="sn-ref" type="button" aria-expanded="false" aria-controls="sn-2">2</button><span class="sidenote" id="sn-2" role="note"><span class="sn-n">2</span>Moderate difficulty means 6 to 14 correct out of 32 attempts. The first and last 20% of each response are excluded, and paired windows start within 20% of the response length of each other.</span></span> We then resample 64 continuations from matched 32-token windows of high or low entropy, keeping the preceding prefix fixed.</p>
+
+      <figure class="fig-rule" id="fig-resample">
+        <div class="db-legend" aria-hidden="true">
+          <span><svg width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="2"/></svg>Low-entropy window</span>
+          <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="var(--ink-2)"/></svg>High-entropy window</span>
+          <span><svg width="26" height="10"><line x1="1" y1="5" x2="18" y2="5" stroke="var(--ink-2)" stroke-width="2"/><path d="M17 1.5 L24 5 L17 8.5 Z" fill="var(--ink-2)"/></svg>Change from low to high</span>
+          <div class="db-legend-sources">
+            <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal)"></i>Originally correct</span>
+            <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red)"></i>Originally incorrect</span>
+          </div>
+        </div>
+        <div id="resample-chart"></div>
+        <figcaption><span class="fno">Figure 2.</span>Final-answer accuracy over 64 continuations resampled from matched low- and high-entropy windows.</figcaption>
+      </figure>
+
+      <p>Correct responses are harder to reproduce from high-entropy windows: accuracy falls by 18.8 and 20.7 percentage points for the 4B and 8B models. Failed responses rarely recover from low-entropy windows (7.0% and 3.2% accuracy), but recover more often from high-entropy windows (+9.3 and +12.7 points).</p>
+
+      <h3>Entropy and word patterns</h3>
+      <p>To characterize the reasoning behaviors behind these trends, we compare normalized word frequencies in the highest- and lowest-entropy 10% of tokens across 2,376 Qwen3-4B-Base responses.</p>
+
+      <figure class="wide" id="fig-words">
+        <div class="pair">
+          <div>
+            <p class="panel-title">(a) Correct responses</p>
+            <div class="img-plate"><img src="{{ '/assets/figures/word_entropy_correct.webp' | relative_url }}" width="859" height="417" loading="lazy"
+              alt="Scatter of words in correct responses: x is log2 of the ratio of relative frequency in high- versus low-entropy tails, y is log10 word count. Exploratory words such as let's, therefore, thus, consider, check, verify, however and but lie on the high-entropy side, while output, root, theorem and answer lie on the low-entropy side."></div>
+          </div>
+          <div>
+            <p class="panel-title">(b) Incorrect responses</p>
+            <div class="img-plate"><img src="{{ '/assets/figures/word_entropy_incorrect.webp' | relative_url }}" width="793" height="417" loading="lazy"
+              alt="Scatter of words in incorrect responses. Conclusion markers such as confirm, finally, final, but, answer and check lie on the low-entropy side, while exploratory words such as let's, however, suppose, see, analyze, reconsider, try, instead, verify and might lie on the high-entropy side."></div>
+          </div>
+        </div>
+        <figcaption><span class="fno">Figure 3.</span>Word frequency versus high-/low-entropy enrichment. Each point is a word. Green and red indicate enrichment in the top and bottom 10% entropy tails, respectively.</figcaption>
+      </figure>
+
+      <p>In correct responses, high-entropy positions favor exploratory expressions such as &ldquo;let&rsquo;s&rdquo; and &ldquo;consider&rdquo;, consistent with successful exploration. In incorrect responses, low-entropy positions favor conclusion markers such as &ldquo;finally&rdquo; and &ldquo;confirm&rdquo;, suggesting confident failure, while high-entropy positions retain exploratory expressions such as &ldquo;try&rdquo; and &ldquo;instead&rdquo;, suggesting alternatives for recovery.</p>
+
+      <h3>Repeated failure and a rare success</h3>
+
+
+      <figure class="wide fig-rule" id="fig-qual">
+        <div class="q-problem">
+          <span class="q-lab">Problem</span>
+          <p>Let \(x\), \(y\), and \(z\) be positive real numbers such that \(xyz=2\). Find the minimum value of \(x^4+4y^2+4z^4\).</p>
+        </div>
+        <div class="q-cols">
+          <div class="q-col fail">
+            <div class="q-summary">
+              <h4>Repeated failure <span class="q-count">0/28 correct</span></h4>
+              <div class="q-method">AM-GM applied directly</div>
+              <div class="q-rollouts" role="img" aria-label="28 rollouts, all incorrect">
+                {% for rollout in (1..28) %}<span class="q-mark" aria-hidden="true">×</span>{% endfor %}
+              </div>
+            </div>
+            <div class="q-sample"><span class="sid">Sample 0</span>We will apply the AM-GM Inequality to the terms \(x^4\), \(4y^2\), and \(4z^4\):
+              \[ \begin{aligned}&x^4+4y^2+4z^4\geq 3\sqrt[3]{16x^4y^2z^4},\\ &\htmlClass{bad}{x^4y^2z^4=(xyz)^4}=2^4=16.\end{aligned} \]
+              [&hellip;] \( x^4+4y^2+4z^4=4\sqrt{2}+4\sqrt{2}+4\sqrt{2}=\htmlClass{ans-f}{\boxed{12}} \)</div>
+            <details class="q-more"><summary>Two more failed samples</summary>
+            <div class="q-sample"><span class="sid">Sample 4</span>We start by applying the AM-GM inequality to the terms \(x^4\), \(4y^2\), and \(4z^4\): [&hellip;] However, we need to recheck the equality condition and the value of \(k\).
+              \[ \begin{aligned}&x^4+4y^2+4z^4=2^4+4\cdot 1^2+4\cdot 1^4\\ &\qquad=16+4+4=\htmlClass{ans-f}{\boxed{24}}\end{aligned} \]</div>
+            <div class="q-sample"><span class="sid">Sample 10</span>To find the minimum value, we need to check if equality can be achieved in the AM-GM inequality. Equality holds when all the terms are equal: \(x^4=4y^2=4z^4\). [&hellip;]
+              \[ x^4+4y^2+4z^4=3\cdot 4\sqrt{2}=\htmlClass{ans-f}{\boxed{12\sqrt{2}}} \]</div>
+            </details>
+            <div class="q-fix"><b>An alternative.</b> Splitting \(4y^2\) into \(2y^2+2y^2\) allows the same AM-GM approach to reach the correct minimum of 16.</div>
+          </div>
+          <div class="q-col succ">
+            <div class="q-summary">
+              <h4>Surprising success <span class="q-count">1/4 correct</span></h4>
+              <div class="q-method">Lagrange multipliers</div>
+              <div class="q-rollouts" role="img" aria-label="4 rollouts, 3 incorrect and 1 correct">
+                {% for rollout in (1..3) %}<span class="q-mark" aria-hidden="true">×</span>{% endfor %}<span class="q-mark correct" aria-hidden="true">✓</span>
+              </div>
+            </div>
+            <div class="q-sample"><span class="sid">Sample 5</span>We will use the method of Lagrange multipliers to find the minimum value of the function \(f(x,y,z)=x^4+4y^2+4z^4\) subject to the constraint \(g(x,y,z)=xyz-2=0\).
+              \[ \begin{aligned}&-\tfrac{4x^3}{yz}=-\tfrac{8y}{xz}\ \Rightarrow\ x^4=2y^2,\\ &-\tfrac{4x^3}{yz}=-\tfrac{16z^3}{xy}\ \Rightarrow\ x^4=4z^4.\end{aligned} \]
+              [&hellip;] \((x,y,z)=(\sqrt{2},\sqrt{2},1)\), so \(x^4+4y^2+4z^4=4+8+4=\htmlClass{ans-s}{\boxed{16}}\)
+            </div>
+          </div>
+        </div>
+        <figcaption><span class="fno">Figure 4.</span>Across 32 rollouts, the model repeatedly applies AM-GM with the invalid substitution <span class="nowrap">\(x^4y^2z^4=(xyz)^4\)</span> (shaded), and all 28 AM-GM attempts fail. Of four Lagrange-multiplier attempts, one derives <span class="nowrap">\(x^4=2y^2=4z^4\)</span> and reaches the correct minimum of 16, producing the sole correct response. Each mark is one rollout (<span class="nowrap">× incorrect</span>, <span class="nowrap">✓ correct</span>). Excerpts are abridged.</figcaption>
+      </figure>
+
+      <p>Together, these observations suggest that successful exploration is not yet a stable preference, while confident failures tend to recur. This motivates reinforcing <span class="ss">surprising success</span> to make it more repeatable and correcting <span class="rf">repeated failure</span> while preserving uncertain alternatives for recovery.</p>
+    </section>
+
+    <!-- ============================ Method ============================ -->
+    <section id="method" data-toc="Method">
+      <h2>Entropic Advantage Policy Optimization</h2>
+      <p>Entropic Advantage Policy Optimization (EAPO) redistributes the response advantage \(\hat A^i\) across tokens using normalized policy entropy to reinforce surprising success and correct repeated failure while preserving uncertain alternatives for recovery.</p>
+
+      <h3>Policy Entropy Normalization</h3>
+      <p>Since policy entropy can vary substantially across responses and fluctuate sharply within a response, we normalize it to \([0,1]\) using percentiles from the rollout batch \(\mathcal B\):</p>
+      \[ h_{i,t}=\operatorname{stopgrad}\!\left[\operatorname{clip}\!\left(\frac{H_{i,t}-Q_{\mathrm{lo}}}{Q_{\mathrm{hi}}-Q_{\mathrm{lo}}+\varepsilon_H},\,0,\,1\right)\right],\qquad t\in\mathcal I_i. \]
+      <p>\(H_{i,t}\) comes from the old policy. \(Q_{\mathrm{lo}}\) and \(Q_{\mathrm{hi}}\) are the 10th and 90th percentiles over valid completion tokens.</p>
+
+      <h3>Asymmetric Advantage Redistribution</h3>
+      <p>We couple policy entropy with the advantage sign to reverse the entropy preference between reinforcement and penalization. For \(\kappa\ge 0\), we compute token weights using <span class="sgn">signed entropy</span> \(\operatorname{sign}(\hat A^i)h_{i,t}\) and normalize them within each response:</p>
+      \[ w_{i,t}=\frac{\exp\!\big(\kappa\,\htmlClass{sgn}{\operatorname{sign}(\hat A^i)\,h_{i,t}}\big)}{\frac{1}{T_i}\sum_{u\in\mathcal I_i}\exp\!\big(\kappa\,\htmlClass{sgn}{\operatorname{sign}(\hat A^i)\,h_{i,u}}\big)},\qquad \hat A^{i,\mathrm E}_t=\hat A^i\,w_{i,t}. \]
+      <p>Positive advantages give more credit to high-entropy tokens, while negative advantages place larger penalties on low-entropy tokens and smaller penalties on uncertain ones. The weights are positive and average 1 within each response, preserving the sign and total advantage. The default \(\kappa=\log 4\) limits the largest-to-smallest weight ratio to 4.</p>
+
+      <p>We can simply replace the response advantage \(\hat A^i\) with the token-level advantage \(\hat A^{i,\mathrm E}_t\) in the policy objective. The rest of training is unchanged, with no auxiliary model or substantial additional compute.</p>
+
+      <figure id="fig-explore" aria-labelledby="cap-explore">
+        <p class="panel-title">Playground</p>
+        <p class="pg-help">Drag the entropy bars to see how credit shifts.</p>
+        <div class="playground" id="pg">
+          <div class="pg-ctrl">
+            <div>
+              <span class="lab" id="pg-r-lab">Response</span>
+              <div class="seg" role="group" aria-labelledby="pg-r-lab">
+                <button type="button" data-r="S" aria-pressed="true">Success</button>
+                <button type="button" data-r="F" aria-pressed="false">Failure</button>
+              </div>
+            </div>
+            <div class="pg-weight">
+              <div class="pg-kappa"><label for="pg-k">Weight strength κ</label><output id="pg-kout" for="pg-k">log 4</output></div>
+              <input type="range" id="pg-k" min="0" max="2.7726" step="0.01" value="1.3863" aria-describedby="pg-kout">
+            </div>
+            <button class="pg-reset" type="button" data-act="reset">Reset</button>
+          </div>
+          <div class="pg-main">
+            <div class="pg-svg" id="pg-svg" data-scroll-x></div>
+            <p class="pg-scroll-hint">Swipe to see all tokens.</p>
+            <p class="pg-say" id="pg-say" aria-live="polite"></p>
+          </div>
+        </div>
+        <figcaption id="cap-explore"><span class="fno">Figure 5.</span>Illustrative token entropies (top) and the resulting token advantages (bottom). High-entropy tokens receive more credit in successful responses, while low-entropy tokens receive stronger penalties in failed responses. The dashed line marks GRPO’s uniform credit.</figcaption>
+      </figure>
+
+    </section>
+
+    <!-- ============================ Results ============================ -->
+    <section id="results" data-toc="Results">
+      <h2>Main results</h2>
+      <p>We evaluate EAPO across base and reasoning backbones on diverse reasoning benchmarks.</p>
+
+      <figure class="wide" id="tab-main">
+        <div class="tbl-controls">
+          <div class="tabs" role="tablist" aria-label="Backbone" id="bench-tabs"></div>
+          <div class="seg" role="group" aria-label="Metric" id="metric-seg">
+            <button type="button" aria-pressed="true" data-m="0">Avg@32</button>
+            <button type="button" aria-pressed="false" data-m="1">Pass@32</button>
+          </div>
+        </div>
+        <div class="table-wrap" data-scroll-x id="main-table" role="tabpanel" tabindex="0"></div>
+        <figcaption><span class="fno">Table 1.</span>Math benchmark accuracy (%), measured by avg@32 and pass@32. Macro Avg. gives equal weight to all six benchmarks. Bold marks the best score, and shading marks EAPO.</figcaption>
+      </figure>
+
+      <p>EAPO has the highest mean avg@32 and pass@32 on all four backbones. On the 4B and 8B base models, mean accuracy reaches 31.0% and 34.0%, exceeding the strongest entropy-based baselines by 5.6 and 4.3 points. It also exceeds RLRT on both metrics without privileged information.</p>
+
+      <h3>Generalization to out-of-distribution tasks</h3>
+      <figure class="mc" id="fig-ood">
+        <div class="tabs" id="ood-tabs" role="tablist" aria-label="OOD evaluation backbone"></div>
+        <div id="ood-panels"></div>
+        <figcaption><span class="fno">Figure 6.</span>Out-of-distribution accuracy on eight Reasoning Gym tasks. Bars show macro avg@16 (%), with equal weight for each task and a shared scale across backbones.</figcaption>
+      </figure>
+
+      <p>On eight Reasoning Gym tasks, EAPO reaches 34.89% and 43.02% macro avg@16 for the 4B and 8B base models, 1.46 and 3.02 points above the best baselines.</p>
+
+      <h3>Training dynamics</h3>
+      <figure class="wide" id="fig-dyn">
+        <div id="dyn-legend"></div>
+        <div class="tdm">
+          <div><p class="panel-title">Training reward <span class="panel-sub">&middot; Qwen3-4B-Base</span></p><div id="dyn-reward"></div></div>
+          <div><p class="panel-title">Response length <span class="panel-sub">&middot; Qwen3-4B, tokens</span></p><div id="dyn-length"></div></div>
+          <div><p class="panel-title">Average entropy <span class="panel-sub">&middot; Qwen3-4B, nats</span></p><div id="dyn-entropy"></div></div>
+        </div>
+        <figcaption><span class="fno">Figure 7.</span>Training dynamics over 200 steps, smoothed with a trailing 15-step mean.</figcaption>
+      </figure>
+      <p>EAPO maintains higher training reward than the baselines over most of training, with the gap most pronounced near the end. Like other entropy-based methods, it sustains longer reasoning trajectories than GRPO.<span class="sn"><button class="sn-ref" type="button" aria-expanded="false" aria-controls="sn-3">3</button><span class="sidenote" id="sn-3" role="note"><span class="sn-n">3</span>Extending baseline responses to comparable mean lengths does not close the accuracy gap to EAPO. See Appendix C.3 of the paper.</span></span> It retains higher entropy than GRPO during later training but ends below EntropyAdv and HAPO. Its stronger reasoning performance with lower final entropy suggests that higher average entropy is not a prerequisite for effective exploration.</p>
+    </section>
+
+    <!-- ============================ Exploration ============================ -->
+    <section id="exploration" data-toc="Exploration">
+      <h2>Exploration</h2>
+      <p>To examine how EAPO shapes exploration, we measure problem coverage, reasoning diversity, and the frequency of exploratory tokens.</p>
+
+      <figure class="mc" id="fig-passk">
+        <div id="passk-legend"></div>
+        <div id="passk-chart"></div>
+        <figcaption><span class="fno">Figure 8.</span>AIME26 pass@<i>k</i>, Qwen3-4B-Base. Sampling budget uses a log scale.</figcaption>
+      </figure>
+      <p>EAPO has the highest pass@\(k\) at every tested budget on AIME26. At 256 samples, it solves one problem that no baseline solves.</p>
+
+      <h3>Reasoning diversity</h3>
+      <p>We use answer diversity as a proxy for reasoning diversity. We sample 32 responses per problem, restricting this analysis to problems with initial-model accuracy at most 25%. We measure normalized answer entropy \(H_{\mathrm{norm}}\) and collision rate \(C=\frac{\sum_i n_i(n_i-1)}{N(N-1)}\), the fraction of response pairs with the same answer, where \(n_i\) counts responses with answer \(i\) and \(N=32\).</p>
+      <figure class="mc" id="fig-div">
+        <div class="table-wrap" id="div-table"></div>
+        <figcaption><span class="fno">Table 2.</span>Reasoning diversity on hard problems. Higher answer entropy and lower collision indicate greater diversity. Bold marks the best value.</figcaption>
+      </figure>
+
+      <p>EAPO produces more diverse final answers: \(H_{\mathrm{norm}}=0.751\) versus at most 0.672 for the baselines, and collision rate 0.101 versus at least 0.159.</p>
+
+      <h3>Epistemic markers</h3>
+      <figure class="mc" id="fig-markers">
+        <div id="markers-chart"></div>
+        <figcaption><span class="fno">Figure 9.</span>Epistemic markers per 1,000 generated tokens. Equal-weight mean over six benchmarks, Qwen3-4B-Base.</figcaption>
+      </figure>
+      <p>EAPO generates markers such as &ldquo;wait&rdquo; more often per 1,000 tokens on all six benchmarks. This is consistent with more exploratory reasoning, though marker frequency alone does not establish better reasoning.</p>
+    </section>
+
+    <!-- ============================ Ablations ============================ -->
+    <section id="ablations" data-toc="Ablations">
+      <h2>Sign-entropy coupling</h2>
+      <p>To test whether reinforcement and penalization benefit from different entropy preferences, we vary these preferences independently by replacing the sign term in the token-weight formula:</p>
+      \[ \operatorname{sign}(\hat A^i)\;\longrightarrow\;\begin{cases}b_+, & \hat A^i>0,\\ b_-, & \hat A^i<0.\end{cases} \]
+      <p>Each coefficient is chosen from \(\{-1,0,+1\}\): −1 favors low entropy, 0 gives uniform credit, and +1 favors high entropy.</p>
+      <figure class="mc" id="tab-coupling">
+        <div class="tabs" id="coupling-tabs" role="tablist" aria-label="Sign-entropy coupling backbone"></div>
+        <p class="coupling-head"><span><strong>avg@32</strong> / pass@32 (%)</span><span class="coupling-scale" id="coupling-scale"><span id="coupling-min"></span><i aria-hidden="true"></i><span id="coupling-max"></span></span></p>
+        <div class="table-wrap" id="coupling-table" role="tabpanel" tabindex="0"></div>
+        <figcaption><span class="fno">Table 3.</span>Macro avg@32 / pass@32 over six benchmarks. Rows control reinforcement, and columns control penalization. Cell shading runs from the lowest to highest avg@32 within each backbone.
+        </figcaption>
+      </figure>
+      <p>EAPO achieves the highest avg@32 and pass@32 on both backbones, supporting the effectiveness of reinforcing high-entropy tokens and penalizing low-entropy tokens.</p>
+
+    </section>
+
+    <!-- ============================ Citation ============================ -->
+    <section id="citation" data-toc="Citation">
+      <h2>Citation</h2>
+
+      <div class="bib">
+<pre id="bibtex">@article{yeo2026eapo,
+  title   = {Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning},
+  author  = {Yeo, Woongyeong and Kang, Minki and Lee, Chanuk and Park, Sangwoo and Baek, Jinheon and Hwang, Sung Ju},
+  journal = {arXiv preprint arXiv:2609.33781},
+  year    = {2026}
+}</pre>
+        <button class="copy" type="button" id="copy-bib" aria-live="polite">Copy</button>
+      </div>
+
+      <h3>References</h3>
+      <ol class="refs">
+        <li id="ref-1">Cui et al. (2026). Process Reinforcement through Implicit Rewards. TMLR 2026.</li>
+        <li id="ref-2">Kazemnejad et al. (2025). VinePPO: Refining Credit Assignment in RL Training of LLMs. ICML 2025.</li>
+        <li id="ref-3">Kim et al. (2026). Rebellious Student: Reversing Teacher Signals for Reasoning Exploration with Self-Distilled RLVR. NeurIPS 2026.</li>
+        <li id="ref-4">Cheng et al. (2026). Reasoning with Exploration: An Entropy Perspective. AAAI 2026.</li>
+        <li id="ref-5">He et al. (2026). Where Hindsight Credit Can Reside: A Signed-Capacity View of Token Updates in RLVR. arXiv preprint arXiv:2604.11056.</li>
+        <li id="ref-6">Wang et al. (2025). Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning. NeurIPS 2025.</li>
+        <li id="ref-7">Shao et al. (2024). DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. arXiv preprint arXiv:2402.03300.</li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="frame">
+    <p>This website is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. If you'd like to use any of our content, please include a link back.</p>
+  </div>
+</footer>
+
+<a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <span>Top</span>
+</a>
+
+</body>
+</html>
