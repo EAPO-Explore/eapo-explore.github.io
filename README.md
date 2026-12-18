@@ -4,11 +4,12 @@ This is the repository that contains source code for the [EAPO website](https://
 
 If you find EAPO useful for your work please cite:
 ```bibtex
-@article{yeo2026eapo,
+@inproceedings{yeo2027eapo,
   title     = {Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning},
   author    = {Yeo, Woongyeong and Kang, Minki and Lee, Chanuk and Park, Sangwoo and Baek, Jinheon and Hwang, Sung Ju},
-  journal   = {arXiv preprint arXiv:2609.33781},
-  year      = {2026}
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  month     = {April},
+  year      = {2027}
 }
 ```
 

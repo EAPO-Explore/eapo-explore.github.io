@@ -48,6 +48,7 @@ permalink: /
       </ul>
       <p class="affiliations"><span><sup>1</sup>KAIST</span><span><sup>2</sup>DeepAuto.ai</span></p>
       <p class="bl-note"><sup>†</sup>: Corresponding authors</p>
+      <p class="venue">ICLR 2027</p>
       <!-- Brand icons: arXiv from Academicons (James Walsh); GitHub from Primer Octicons. See ICONS-NOTICE.txt. -->
       <nav class="project-links" aria-label="Project resources">
         <a href="{{ site.links.paper | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3H6a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V9zM13.5 3v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
@@ -91,7 +92,7 @@ permalink: /
       <h2>Rethinking entropy for token-level credit</h2>
       <p>Fine-grained token-level credit can give more targeted feedback for RLVR, but often requires auxiliary models, additional sampling, or privileged information <span class="cite">[<a href="#ref-1" aria-label="Reference 1">1</a>, <a href="#ref-2" aria-label="Reference 2">2</a>, <a href="#ref-3" aria-label="Reference 3">3</a>]</span>.</p>
       <p>These requirements motivate the use of <em>policy entropy</em>, a measure of next-token uncertainty directly available from the rollout policy, as a signal for token-level feedback allocation.<span class="sn"><button class="sn-ref" type="button" aria-expanded="false" aria-controls="sn-1">1</button><span class="sidenote" id="sn-1" role="note"><span class="sn-n">1</span>Entropy of the next-token distribution, \(H_{i,t}=-\sum_{v}\pi_\theta(v\mid x,y_{i,&lt;t})\log\pi_\theta(v\mid x,y_{i,&lt;t})\). Unlike the surprisal of the sampled token, it describes uncertainty over all continuations.</span></span> High entropy reflects competing continuations and potential branching points for exploration, whereas low entropy indicates concentrated preferences.</p>
-      <p>EntropyAdv and HAPO reshape token-level advantages <span class="cite">[<a href="#ref-4" aria-label="Reference 4">4</a>, <a href="#ref-5" aria-label="Reference 5">5</a>]</span>, while 80/20 selects high-entropy tokens for policy updates <span class="cite">[<a href="#ref-6" aria-label="Reference 6">6</a>]</span>. However, these methods treat uncertainty in the same way under success and failure, either adding nonnegative entropy bonuses regardless of outcome or favoring high-entropy positions under both positive and negative feedback. Such a shared preference places the strongest penalties on uncertain positions in failed responses, where competing continuations may still lead to recovery through alternative reasoning paths, potentially constraining further exploration.</p>
+      <p>EntropyAdv and HAPO reshape token-level advantages <span class="cite">[<a href="#ref-4" aria-label="Reference 4">4</a>, <a href="#ref-5" aria-label="Reference 5">5</a>]</span>, while 80/20 selects high-entropy tokens for policy updates <span class="cite">[<a href="#ref-6" aria-label="Reference 6">6</a>]</span>. However, these methods incorporate uncertainty in an outcome-agnostic manner. Favoring high-entropy positions under both positive and negative feedback <span class="cite">[<a href="#ref-5" aria-label="Reference 5">5</a>, <a href="#ref-6" aria-label="Reference 6">6</a>]</span> places the strongest penalties on uncertain positions in failed responses, where competing continuations may still lead to recovery through alternative reasoning paths, potentially constraining further exploration. Adding nonnegative entropy bonuses regardless of outcome <span class="cite">[<a href="#ref-4" aria-label="Reference 4">4</a>]</span> only relieves these penalties and overlooks confident decisions in failed responses, allowing such failures to recur.</p>
       <p>This raises a central question: <em>should uncertainty guide both reinforcement and penalization in the same way?</em></p>
 
     </section>
@@ -118,7 +119,7 @@ permalink: /
         <figcaption><span class="fno">Figure 2.</span>Final-answer accuracy over 64 continuations resampled from matched low- and high-entropy windows.</figcaption>
       </figure>
 
-      <p>Correct responses are harder to reproduce from high-entropy windows: accuracy falls by 18.8 and 20.7 percentage points for the 4B and 8B models. Failed responses rarely recover from low-entropy windows (7.0% and 3.2% accuracy), but recover more often from high-entropy windows (+9.3 and +12.7 points).</p>
+      <p>Correct responses are harder to reproduce from high-entropy windows: accuracy falls by 18.8 and 20.7 percentage points for the 4B and 8B models. Failed responses rarely recover from low-entropy windows (7.0% and 3.2% accuracy), but recover more often from high-entropy windows (+9.3 and +12.7 points).<span class="sn"><button class="sn-ref" type="button" aria-expanded="false" aria-controls="sn-3">3</button><span class="sidenote" id="sn-3" role="note"><span class="sn-n">3</span>A correct continuation is still reachable from these prefixes once the policy departs from its confident path. In newly drawn failed responses, inserting a short reflection cue such as &ldquo;Wait, let me reconsider this step.&rdquo; at the start of the low-entropy window raises continuation accuracy from 15.9% to 25.8% (4B) and from 10.5% to 17.4% (8B). See &ldquo;Recovery from Low-Entropy Windows&rdquo; in the paper&rsquo;s appendix.</span></span></p>
 
       <h3>Entropy and word patterns</h3>
       <p>To characterize the reasoning behaviors behind these trends, we compare normalized word frequencies in the highest- and lowest-entropy 10% of tokens across 2,376 Qwen3-4B-Base responses.</p>
@@ -273,36 +274,47 @@ permalink: /
         </div>
         <figcaption><span class="fno">Figure 7.</span>Training dynamics over 200 steps, smoothed with a trailing 15-step mean.</figcaption>
       </figure>
-      <p>EAPO maintains higher training reward than the baselines over most of training, with the gap most pronounced near the end. Like other entropy-based methods, it sustains longer reasoning trajectories than GRPO.<span class="sn"><button class="sn-ref" type="button" aria-expanded="false" aria-controls="sn-3">3</button><span class="sidenote" id="sn-3" role="note"><span class="sn-n">3</span>Extending baseline responses to comparable mean lengths does not close the accuracy gap to EAPO. See Appendix C.3 of the paper.</span></span> It retains higher entropy than GRPO during later training but ends below EntropyAdv and HAPO. Its stronger reasoning performance with lower final entropy suggests that higher average entropy is not a prerequisite for effective exploration.</p>
+      <p>EAPO maintains higher training reward than the baselines over most of training, with the gap most pronounced near the end. Like other entropy-based methods, it sustains longer reasoning trajectories than GRPO.<span class="sn"><button class="sn-ref" type="button" aria-expanded="false" aria-controls="sn-4">4</button><span class="sidenote" id="sn-4" role="note"><span class="sn-n">4</span>Extending baseline responses to comparable mean lengths does not close the accuracy gap to EAPO. See &ldquo;Performance under Matched Token Budgets&rdquo; in the paper&rsquo;s appendix.</span></span> It retains higher entropy than GRPO during later training but ends below EntropyAdv and HAPO. Its stronger reasoning performance with lower final entropy suggests that higher average entropy is not a prerequisite for effective exploration.</p>
     </section>
 
     <!-- ============================ Exploration ============================ -->
     <section id="exploration" data-toc="Exploration">
       <h2>Exploration</h2>
-      <p>To examine how EAPO shapes exploration, we measure problem coverage, reasoning diversity, and the frequency of exploratory tokens.</p>
+      <p>To examine how EAPO shapes exploration, we measure problem coverage, strategy coverage and recurrence, and the frequency of exploratory tokens.</p>
 
       <figure class="mc" id="fig-passk">
         <div id="passk-legend"></div>
         <div id="passk-chart"></div>
         <figcaption><span class="fno">Figure 8.</span>AIME26 pass@<i>k</i>, Qwen3-4B-Base. Sampling budget uses a log scale.</figcaption>
       </figure>
-      <p>EAPO has the highest pass@\(k\) at every tested budget on AIME26. At 256 samples, it solves one problem that no baseline solves.</p>
+      <p>EAPO has the highest pass@\(k\) at every tested budget on AIME26. At 256 samples, it solves one problem that no baseline solves. The same trend holds on HMMT26 with Qwen3-4B-Base and on AIME26 and HMMT26 with Qwen3-8B-Base.</p>
 
-      <h3>Reasoning diversity</h3>
-      <p>We use answer diversity as a proxy for reasoning diversity. We sample 32 responses per problem, restricting this analysis to problems with initial-model accuracy at most 25%. We measure normalized answer entropy \(H_{\mathrm{norm}}\) and collision rate \(C=\frac{\sum_i n_i(n_i-1)}{N(N-1)}\), the fraction of response pairs with the same answer, where \(n_i\) counts responses with answer \(i\) and \(N=32\).</p>
-      <figure class="mc" id="fig-div">
-        <div class="table-wrap" id="div-table"></div>
-        <figcaption><span class="fno">Table 2.</span>Reasoning diversity on hard problems. Higher answer entropy and lower collision indicate greater diversity. Bold marks the best value.</figcaption>
+      <h3>Diversifying reasoning strategies</h3>
+      <p>Pass@\(k\) alone does not reveal whether broader coverage comes from distinct successful strategies or from repeatedly reaching correct answers via the same one. We label each response&rsquo;s strategy with a two-stage LLM judge: GPT-6-Luna summarizes each response&rsquo;s final approach, and GPT-6.1-Sol clusters each problem&rsquo;s shuffled, anonymized summaries into strategies, without seeing method identity or correctness.<span class="sn"><button class="sn-ref" type="button" aria-expanded="false" aria-controls="sn-5">5</button><span class="sidenote" id="sn-5" role="note"><span class="sn-n">5</span>All 123 problems from AIME24/25/26 and HMMT26, with 32 responses per problem for each of the seven methods. Repeating the clustering stage with a different LLM judge on the same summaries gives a mean Adjusted Rand Index of 0.72.</span></span> Pooling the strategies of correct responses from all methods gives a reference set \(S^*_p\) for each problem, and strategy coverage@\(k\) is the expected fraction of it that a method recovers within \(k\) samples:</p>
+      \[ \mathrm{Coverage@}k=\frac{1}{|P|}\sum_{p\in P}\mathbb{E}\!\left[\frac{|S_{p,m}(k)|}{|S^*_p|}\right], \]
+      <p>where \(S_{p,m}(k)\) is the set of successful strategies of method \(m\) within \(k\) samples and \(P\) is the set of problems solved by any method.</p>
+
+      <figure class="mc" id="fig-coverage">
+        <div id="coverage-legend"></div>
+        <div id="coverage-chart"></div>
+        <figcaption><span class="fno">Figure 9.</span>Strategy coverage@<i>k</i>, the fraction of distinct successful strategies recovered within <i>k</i> samples. Qwen3-4B-Base on AIME24&ndash;26 and HMMT26. Sampling budget uses a log scale.</figcaption>
       </figure>
+      <p>EAPO recovers the largest fraction of successful strategies at every budget, reaching 62.2% at \(k=32\), 10.6 points above GRPO and 3.3 points above the strongest baseline, RLRT. When problems and the number of correct responses are matched (32 correct responses on each of 27 problems), EAPO reaches correct answers through 2.42 distinct strategies per problem, compared with at most 2.10 for the baselines and 1.86 for the initial model.</p>
 
-      <p>EAPO produces more diverse final answers: \(H_{\mathrm{norm}}=0.751\) versus at most 0.672 for the baselines, and collision rate 0.101 versus at least 0.159.</p>
+      <h3>Recurrence of successful and failed strategies</h3>
+      <p>To test whether EAPO makes surprising success more repeatable and keeps repeated failure from recurring, we split the initial model&rsquo;s responses into high- and low-entropy responses by the entropy at their critical decision points. We then measure how often each trained policy reproduces the strategy of a high-entropy success with a correct answer, or that of a low-entropy failure with an incorrect answer.</p>
+      <figure class="mc" id="fig-recur">
+        <div class="table-wrap" id="recur-table"></div>
+        <figcaption><span class="fno">Table 2.</span>Strategy recurrence (%) of the initial model&rsquo;s high-entropy successes and low-entropy failures, Qwen3-4B-Base. Higher success and lower failure recurrence are better. Bold marks the best value.</figcaption>
+      </figure>
+      <p>EAPO reproduces the strategies behind high-entropy successes most often (38.8%) and cuts the recurrence of low-entropy failures to 23.6%, compared with 29.3&ndash;36.1% for the baselines. EntropyAdv, which relieves penalties at uncertain positions without strengthening the correction of confident decisions, shows failure recurrence close to GRPO&rsquo;s.</p>
 
       <h3>Epistemic markers</h3>
       <figure class="mc" id="fig-markers">
         <div id="markers-chart"></div>
-        <figcaption><span class="fno">Figure 9.</span>Epistemic markers per 1,000 generated tokens. Equal-weight mean over six benchmarks, Qwen3-4B-Base.</figcaption>
+        <figcaption><span class="fno">Figure 10.</span>Epistemic markers per 1,000 generated tokens. Equal-weight mean over AIME24&ndash;26 and HMMT26, Qwen3-4B-Base.</figcaption>
       </figure>
-      <p>EAPO generates markers such as &ldquo;wait&rdquo; more often per 1,000 tokens on all six benchmarks. This is consistent with more exploratory reasoning, though marker frequency alone does not establish better reasoning.</p>
+      <p>EAPO generates markers such as &ldquo;wait&rdquo; more often per 1,000 tokens on all four benchmarks. This is consistent with more exploratory reasoning, though marker frequency alone does not establish better reasoning.</p>
     </section>
 
     <!-- ============================ Ablations ============================ -->
@@ -318,7 +330,7 @@ permalink: /
         <figcaption><span class="fno">Table 3.</span>Macro avg@32 / pass@32 over six benchmarks. Rows control reinforcement, and columns control penalization. Cell shading runs from the lowest to highest avg@32 within each backbone.
         </figcaption>
       </figure>
-      <p>EAPO achieves the highest avg@32 and pass@32 on both backbones, supporting the effectiveness of reinforcing high-entropy tokens and penalizing low-entropy tokens.</p>
+      <p>EAPO achieves the highest avg@32 and pass@32 on both backbones, supporting the effectiveness of reinforcing high-entropy tokens and penalizing low-entropy tokens. Both directions contribute on Qwen3-4B-Base: with high-entropy reinforcement fixed, shifting penalization from high to low entropy improves avg@32 by 5.64 points, and with low-entropy penalization fixed, shifting reinforcement from low to high entropy improves it by 7.01 points.</p>
 
     </section>
 
@@ -327,11 +339,12 @@ permalink: /
       <h2>Citation</h2>
 
       <div class="bib">
-<pre id="bibtex">@article{yeo2026eapo,
-  title   = {Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning},
-  author  = {Yeo, Woongyeong and Kang, Minki and Lee, Chanuk and Park, Sangwoo and Baek, Jinheon and Hwang, Sung Ju},
-  journal = {arXiv preprint arXiv:2609.33781},
-  year    = {2026}
+<pre id="bibtex">@inproceedings{yeo2027eapo,
+  title     = {Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning},
+  author    = {Yeo, Woongyeong and Kang, Minki and Lee, Chanuk and Park, Sangwoo and Baek, Jinheon and Hwang, Sung Ju},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  month     = {April},
+  year      = {2027}
 }</pre>
         <button class="copy" type="button" id="copy-bib" aria-live="polite">Copy</button>
       </div>

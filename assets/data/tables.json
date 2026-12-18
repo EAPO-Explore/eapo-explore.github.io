@@ -1318,38 +1318,91 @@
    }
   ]
  },
- "answer_diversity": {
-  "caption": "Normalized answer entropy (higher better) and collision rate (lower better) on low-accuracy problems (Qwen3-4B-Base, avg@32<=25% under initial model)",
+ "strategy_recurrence": {
+  "caption": "Strategy recurrence (%) of initial high-entropy successes (higher better) and low-entropy failures (lower better), Qwen3-4B-Base on AIME24/25/26 and HMMT26.",
+  "source": "EAPO-LaTeX-ICLR2027/tables/coupling_8b_recurrence.tex",
   "rows": [
    {
     "method": "GRPO",
-    "h_norm": 0.657,
-    "collision": 0.166
+    "success": 35.3,
+    "failure": 34.0
    },
    {
     "method": "EntropyAdv",
-    "h_norm": 0.659,
-    "collision": 0.159
+    "success": 37.3,
+    "failure": 33.9
    },
    {
     "method": "HAPO",
-    "h_norm": 0.647,
-    "collision": 0.173
+    "success": 37.8,
+    "failure": 34.2
    },
    {
     "method": "80/20",
-    "h_norm": 0.672,
-    "collision": 0.161
+    "success": 37.7,
+    "failure": 36.1
    },
    {
     "method": "RLRT",
-    "h_norm": 0.659,
-    "collision": 0.168
+    "success": 38.6,
+    "failure": 29.3
    },
    {
     "method": "EAPO",
-    "h_norm": 0.751,
-    "collision": 0.101
+    "success": 38.8,
+    "failure": 23.6
+   }
+  ]
+ },
+ "strategy_within_problem": {
+  "caption": "Average number of distinct strategies among 32 correct responses per problem, Qwen3-4B-Base on AIME24/25/26 and HMMT26 (27 problems).",
+  "source": "EAPO-LaTeX-ICLR2027/tables/strategy_within_problem.tex",
+  "rows": [
+   {
+    "method": "Initial",
+    "strategies": 1.86
+   },
+   {
+    "method": "GRPO",
+    "strategies": 1.74
+   },
+   {
+    "method": "EntropyAdv",
+    "strategies": 1.91
+   },
+   {
+    "method": "HAPO",
+    "strategies": 1.85
+   },
+   {
+    "method": "80/20",
+    "strategies": 1.9
+   },
+   {
+    "method": "RLRT",
+    "strategies": 2.1
+   },
+   {
+    "method": "EAPO",
+    "strategies": 2.42
+   }
+  ]
+ },
+ "recovery_intervention": {
+  "caption": "Accuracy (%) of continuations from low-entropy windows of newly drawn failed responses, without and with a reflection cue.",
+  "source": "EAPO-LaTeX-ICLR2027/tables/recovery_intervention.tex",
+  "rows": [
+   {
+    "model": "Qwen3-4B-Base",
+    "resampled": 15.9,
+    "intervened": 25.8,
+    "delta_pp": 10.0
+   },
+   {
+    "model": "Qwen3-8B-Base",
+    "resampled": 10.5,
+    "intervened": 17.4,
+    "delta_pp": 6.9
    }
   ]
  },
@@ -1402,7 +1455,7 @@
  },
  "sign_entropy_coupling_8b": {
   "caption": "Sign-entropy coupling on Qwen3-8B-Base, macro avg@32 / pass@32 (%) across six benchmarks. Rows: b+ (reinforcement preference), columns: b- (penalization preference).",
-  "source": "EAPO-LaTeX-ICLR2027/tables/sign_entropy_coupling_8b.tex",
+  "source": "EAPO-LaTeX-ICLR2027/tables/coupling_8b_recurrence.tex",
   "b_plus": [
    "High (+1)",
    "Uniform (0)",

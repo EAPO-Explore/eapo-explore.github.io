@@ -348,6 +348,23 @@ function passkChart(){
     aria: 'Line chart of pass@k on AIME26 for Qwen3-4B-Base. EAPO is highest at every budget, rising from 20.31% at k = 1 to 70.0% at k = 256; the next best at k = 256 are EntropyAdv and RLRT at 66.67%.'
   });
 }
+function coverageChart(){
+  const d = FIGS.strategy_coverage, keys = METHODS.filter(m => d.series[m]);
+  legend($('#coverage-legend'), keys);
+  const series = keys.map(k => ({key: k, pts: d.series[k]}));
+  lineChart($('#coverage-chart'), {
+    series, xLog: true, xDomain: [1, 32], yDomain: [0, 70], yTicks: [0, 20, 40, 60], yFmt: v => String(v),
+    xTicks: [1, 2, 4, 8, 16, 32], xFmt: v => String(v),
+    xLabel: 'Sampling budget k', yLabel: 'coverage@k (%)', markers: true,
+    height: W => W < 520 ? 260 : 310, margin: () => ({l: 34}),
+    aria: 'Line chart of strategy coverage@k for Qwen3-4B-Base on AIME24 to AIME26 and HMMT26. EAPO recovers the largest fraction of successful strategies at every budget, reaching 62.2% at k = 32, versus 58.9% for RLRT and 51.6% for GRPO.'
+  });
+}
+function recurrenceTable(){
+  const rows=TABLES.strategy_recurrence.rows;
+  const bestS=Math.max(...rows.map(r=>r.success)),bestF=Math.min(...rows.map(r=>r.failure));
+  $('#recur-table').innerHTML='<table class="bt diversity"><caption class="vh">Strategy recurrence of initial high-entropy successes and low-entropy failures (%)</caption><thead><tr><th scope="col">Method</th><th scope="col">Success ↑</th><th scope="col">Failure ↓</th></tr></thead><tbody>'+rows.map(r=>'<tr'+(r.method==='EAPO'?' class="ours"':'')+'><th scope="row">'+mlabel(r.method)+'</th><td class="'+(r.success===bestS?'best':'')+'">'+r.success.toFixed(1)+'</td><td class="'+(r.failure===bestF?'best':'')+'">'+r.failure.toFixed(1)+'</td></tr>').join('')+'</tbody></table>';
+}
 function dynCharts(){
   const td = FIGS.training_dynamics, keys = ['GRPO', 'EntropyAdv', 'HAPO', 'EAPO'];
   legend($('#dyn-legend'), keys);
@@ -357,15 +374,10 @@ function dynCharts(){
   mk('#dyn-length', 'response_length', {yDomain: [1800, 4700], yTicks: [2000, 3000, 4000], yFmt: v => (v / 1000) + 'k', aria: 'Mean response length on Qwen3-4B; entropy-based methods, including EAPO, grow longer than GRPO.'});
   mk('#dyn-entropy', 'entropy', {yDomain: [0.275, 0.395], yTicks: [0.28, 0.32, 0.36], yFmt: v => v.toFixed(2), aria: 'Average entropy on Qwen3-4B; EAPO ends above GRPO but below EntropyAdv and HAPO.'});
 }
-function diversityTable(){
-  const rows=TABLES.answer_diversity.rows;
-  const bestH=Math.max(...rows.map(r=>r.h_norm)),bestC=Math.min(...rows.map(r=>r.collision));
-  $('#div-table').innerHTML='<table class="bt diversity"><caption class="vh">Reasoning diversity on hard problems</caption><thead><tr><th scope="col">Method</th><th scope="col">H<sub>norm</sub> ↑</th><th scope="col">Collision ↓</th></tr></thead><tbody>'+rows.map(r=>'<tr'+(r.method==='EAPO'?' class="ours"':'')+'><th scope="row">'+mlabel(r.method)+'</th><td class="'+(r.h_norm===bestH?'best':'')+'">'+r.h_norm.toFixed(3)+'</td><td class="'+(r.collision===bestC?'best':'')+'">'+r.collision.toFixed(3)+'</td></tr>').join('')+'</tbody></table>';
-}
 function markersChart(){
   const d=FIGS.epistemic_markers;
   const rows=METHODS.map(method=>({method,value:d.benchmarks.reduce((sum,b)=>sum+d.series[method][b in d.series[method]?b:b.replace(/-H$/,'')],0)/d.benchmarks.length}));
-  summaryBars($('#markers-chart'),rows,{max:4,ticks:[0,1,2,3,4],axis:'Markers / 1,000 tokens',label:'Epistemic markers, equal-weight macro average over six benchmarks'});
+  summaryBars($('#markers-chart'),rows,{max:5,ticks:[0,1,2,3,4,5],axis:'Markers / 1,000 tokens',label:'Epistemic markers, equal-weight mean over AIME24, AIME25, AIME26 and HMMT26'});
 }
 
 /* -------------------- Sidenotes, TOC, progress, copy -------------------- */
@@ -435,7 +447,7 @@ async function renderResults(){
     loadData('assets/data/tables.json'),
     loadData('assets/data/figures.json')
   ]);
-  [resampleChart, explore, mainTables, oodCharts, couplingTable, passkChart, dynCharts, diversityTable, markersChart].forEach(safe);
+  [resampleChart, explore, mainTables, oodCharts, couplingTable, passkChart, coverageChart, recurrenceTable, dynCharts, markersChart].forEach(safe);
 }
 renderResults().catch(error => {
   console.error(error);
